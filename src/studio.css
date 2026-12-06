@@ -183,10 +183,12 @@
 .theki-hero-description { max-width: 280px; margin: 8px auto 0; font-size: 15px; line-height: 1.4; }
 
 @media (max-width: 767px) and (orientation: portrait) {
-  .theki-hero img { object-position: 50% 39%; animation: none; }
+  .theki-hero img { object-position: center; animation: none; }
   .theki-hero h1 { font-size: clamp(70px, 21vw, 112px); }
   .theki-hero-shade {
-    background: linear-gradient(180deg, rgb(40 23 17 / 78%), transparent 136px, rgb(42 24 17 / 7%) 34%, rgb(35 20 14 / 76%) 72%, rgb(35 20 14 / 46%));
+    background:
+      radial-gradient(ellipse at center, rgb(35 20 14 / 48%), transparent 70%),
+      linear-gradient(180deg, rgb(40 23 17 / 78%), transparent 136px, rgb(42 24 17 / 18%) 34%, rgb(35 20 14 / 76%) 72%, rgb(35 20 14 / 46%));
   }
 }
 
