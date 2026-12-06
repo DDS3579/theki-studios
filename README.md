@@ -149,7 +149,7 @@ The browser automatically picks the smallest file that looks sharp, so phones do
 
 ### Portfolio images and featured artwork
 
-The supplied wedding, car and event photographs are catalogued in `src/content/portfolio.ts`. About and package cards use the same responsive WebP files, with JPEG fallbacks under `public/studio/`. The portrait filter includes selected bridal and couple photographs without adding duplicate tiles. The hero uses the wedding detail photograph at 1040 × 680, with a 720 px wide WebP and a JPEG fallback. `social-preview.jpg` uses the same photograph at 1200 × 630.
+The supplied wedding and event photographs are catalogued in `src/content/portfolio.ts`. The six wedding photographs use responsive 640 px and 1026 px WebP files, with JPEG fallbacks under `public/studio/`. About and package cards reuse these photographs, and selected bridal and couple portraits also appear in the portrait filter. Desktop uses the existing 1040 × 680 wedding-detail hero. Mobile uses the new hand-holding photograph. `social-preview.jpg` uses the desktop hero photograph at 1200 × 630.
 
 The Productions banner uses a temporary image made with built-in ImageGen from a prompt for a backlit Kathmandu film set with amber window light and muted teal shadows. The supplied logo is `public/studio/theki-productions-logo.png`.
 
@@ -169,7 +169,7 @@ npm install -D sharp
 
 Then for every new batch of photos:
 
-1. Create a folder called `photos-original` next to `package.json` (it is already ignored by git). Put your original JPG or PNG files in it, named as you want the files called, for example `wedding-5.jpg`, `car-4.jpg`, `portrait-4.jpg`.
+1. Create a folder called `photos-original` next to `package.json` (it is already ignored by git). Put your original JPG or PNG files in it, named as you want the files called, for example `wedding-5.jpg`, `portrait-4.jpg`, `event-4.jpg`.
 2. Run:
    ```bash
    node scripts/make-photo-sizes.mjs
@@ -178,14 +178,14 @@ Then for every new batch of photos:
    ```
    add('wedding-5', 'weddings', 'DESCRIBE THE PHOTO HERE', 2400, 1600),
    ```
-3. Open `src/content/morePhotos.ts` and paste each line inside the `extraPhotos` list. Write the description (what is in the photo), and change `'weddings'` to `'cars'` or `'photoshoots'` where needed.
+3. Open `src/content/morePhotos.ts` and paste each line inside the `extraPhotos` list. Write the description (what is in the photo), and change `'weddings'` to `'photoshoots'` or `'events'` where needed.
 4. Save. Done.
 
 ### Optional extras on any line
 
 ```ts
-add('car-4', 'cars', 'A black coupe at dusk', 2400, 1600, {
-  caption: 'Dusk run',
+add('portrait-4', 'photoshoots', 'A portrait in late afternoon light', 2400, 1600, {
+  caption: 'Late afternoon',
   capture: { focal: '50 mm', aperture: 'f/2.0', shutter: '1/200', iso: '400' },
 }),
 ```
@@ -204,7 +204,7 @@ Make the WebP files yourself (see section 4), put them in `public/images`, and a
 
 ### How many photos?
 
-Around **24 to 40** makes the wall feel like a real portfolio. With more than 16 photos, choosing a chapter (for example Cars) rebuilds the wall with only that chapter. With 16 or fewer, the other photos fade instead (change this with `FILTER_REFLOW_ABOVE` in `components/Wall.tsx`).
+Around **24 to 40** makes the wall feel like a real portfolio. With more than 16 photos, choosing a chapter rebuilds the wall with only that chapter. With 16 or fewer, the other photos fade instead (change this with `FILTER_REFLOW_ABOVE` in `components/Wall.tsx`).
 
 When you add photos, also add them to `public/sitemap.xml` (see section 9).
 
@@ -264,7 +264,7 @@ Do these once, before launch.
 
 ### 9.1 Your real web address
 
-Production builds use `VITE_SITE_URL`, or Vercel's project production domain when available, for the canonical URL, share image and sitemap. Set `VITE_SITE_URL` to the full Theki Studios production URL when hosting elsewhere.
+The production domain is `https://theki.studio`. Production builds use it for the canonical URL, Open Graph URL, structured business and website data, share image, `robots.txt`, and image sitemap. Set `VITE_SITE_URL` only when building a different deployment such as a staging site.
 
 ### 9.2 Title and description
 
@@ -276,11 +276,11 @@ The share preview uses `public/studio/social-preview.jpg`. After deploying, refr
 
 ### 9.4 Structured data
 
-`index.html` contains the business name, services, area served and contact details. Add verified social profiles through `sameAs` when available.
+The build emits connected `WebSite`, `WebPage`, and `LocalBusiness` JSON-LD with Theki Studios' Kathmandu location, service area, services, contact details, and wedding package offers. Add verified social profiles through `sameAs` when available; do not add unverified profile URLs.
 
 ### 9.5 Sitemap and robots
 
-When the production domain is configured, the build writes `robots.txt` and a sitemap including the hero and the largest variant of each photograph in `public/images/`.
+The build writes `robots.txt` and a sitemap for `https://theki.studio`, including the founder page, hero, and largest variant of each photograph in `public/images/`.
 
 ### 9.6 Google Search Console
 
@@ -300,7 +300,7 @@ Add your analytics provider's installation snippet to `index.html` if you use on
 
 - Give every photo a descriptive description (alt text).
 - Link your website in your Instagram, Facebook and YouTube profiles and in any wedding-vendor directories.
-- Later, add one page per service (`/weddings`, `/cars`, `/portraits`) to rank for searches like "wedding photographer in your city". This is the biggest next step for search traffic.
+- Later, add pages for weddings and portraits (`/weddings`, `/portraits`) to rank for searches like "wedding photographer in your city". This is the biggest next step for search traffic.
 
 ---
 

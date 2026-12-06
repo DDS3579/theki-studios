@@ -12,7 +12,7 @@
 | 6 | Navigation | The active section and fixed-header offset were missing. | Medium | Measure the header, mark the current section, focus the destination and restore menu focus on dismissal. | Fixed |
 | 7 | Interactive states | Filter inputs were small, the custom date prompt overlapped in some engines, and the package sheet could dismiss after a short drag. | Medium | Use 16px inputs, the native date control, larger targets, visible focus and consistent feedback. | Fixed outside the gallery |
 | 8 | Error recovery | The branded 404 and reload action used older styling and short touch areas. | Low | Use the studio palette and a 44px return or reload target. | Fixed |
-| 9 | SEO | The title omitted Wedding, and structured data had no individual offers. | Medium | Publish the updated title and social metadata. Generate one LocalBusiness record and three NPR offers from the catalog. | Fixed. Canonical URL and sitemap use the configured deployment origin. |
+| 9 | SEO and GEO | The title omitted Wedding, and structured data had no individual offers or explicit Kathmandu address. | Medium | Publish aligned search/social metadata, connected website/business schema, and three NPR offers from the catalog. | Fixed. Canonical URL and image sitemap default to `https://theki.studio`; staging builds can set `VITE_SITE_URL`. |
 | 10 | Productions | The destination is still an intentional placeholder. | High | Keep the supplied logo and exact button label, and disable the control until `PRODUCTIONS_URL` points to the separate website. | Awaiting URL |
 | 11 | Gallery accessibility | Some existing filter and viewer controls remain shorter than 44px. | Medium | Record the issue for a later gallery-specific pass. | Read-only for this audit |
 
@@ -28,9 +28,9 @@ Repeated controls in the desktop header, mobile sheet, package cards and package
 | Header and mobile-menu Enquire | `#contact`. |
 | Open menu, Close, Escape | Opens or dismisses the native sheet, manages scroll and focus. |
 | About Book a Date | `#contact`. |
-| About story links | `#work`, with the matching Weddings, Cars, Portraits or Events filter. |
+| About story links | `#work`, with the matching Weddings, Portraits or Events filter. |
 | About Prev, Next, arrow keys | Moves the portfolio stories carousel. |
-| Gallery All, Weddings, Cars, Portraits, Events | Existing gallery filters with four initial previews on phones and the full gallery at wider sizes. |
+| Gallery All, Weddings, Portraits, Events | Gallery filters with three initial previews on phones and the full gallery at wider sizes. |
 | Gallery photo tiles, Close, Prev, Next | Opens, navigates or dismisses the existing full-screen viewer. |
 | Gallery Let’s talk | `#contact`, using the existing gallery navigation. |
 | Discover and Clear filters | Shows matching plans or the empty result message, then restores filters and the default mobile card on reset. |
