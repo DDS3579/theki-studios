@@ -14,7 +14,7 @@ function founderMetadata(origin) {
     "@type": "Person",
     name: founder.name,
     jobTitle: founder.title,
-    worksFor: { "@type": "Organization", name: founder.organization },
+    worksFor: { "@type": "Organization", name: founder.organization, url: `${origin}/` },
     url: founder.portfolio,
     address: { "@type": "PostalAddress", addressLocality: founder.city, addressCountry: founder.country },
     email: founder.email,
@@ -48,29 +48,70 @@ function siteMetadata(origin) {
     transformIndexHtml(html, context) {
       if (basename(context.filename) === "founder.html") return founderMetadata(origin);
       const previewImage = `${origin}/studio/social-preview.jpg`;
+      const businessId = `${origin}/#business`;
+      const websiteId = `${origin}/#website`;
       const studio = {
-        "@context": "https://schema.org",
         "@type": "LocalBusiness",
+        "@id": businessId,
         name: "Theki Studios",
-        description: "Wedding photography and film in Kathmandu, with coverage for cars, portraits and events.",
+        description: "Wedding photography and film in Kathmandu, with coverage for celebrations and portraits.",
         image: previewImage,
-        ...(origin && { url: `${origin}/` }),
-        areaServed: "Kathmandu Valley",
+        url: `${origin}/`,
+        address: {
+          "@type": "PostalAddress",
+          addressLocality: "Kathmandu",
+          addressRegion: "Bagmati Province",
+          addressCountry: "NP",
+        },
+        areaServed: { "@type": "AdministrativeArea", name: "Kathmandu Valley" },
+        serviceType: ["Wedding photography", "Wedding films", "Portrait photography", "Event photography"],
+        knowsAbout: ["Nepali wedding traditions", "Wedding photography", "Wedding films", "Portrait photography", "Event photography"],
         email: EMAIL,
         telephone: `+${WHATSAPP_NUMBER}`,
+        contactPoint: {
+          "@type": "ContactPoint",
+          contactType: "Enquiries",
+          telephone: `+${WHATSAPP_NUMBER}`,
+          email: EMAIL,
+          url: `${origin}/#contact`,
+        },
         makesOffer: packageData.map((plan) => ({
           "@type": "Offer",
           name: `${plan.name} – ${plan.tagline}`,
           description: [...plan.includes, `${ADVANCE_PERCENT}% advance to confirm your date`].join(". "),
           price: plan.price,
           priceCurrency: "NPR",
-          ...(origin && { url: `${origin}/#package-${plan.id}` }),
+          url: `${origin}/#package-${plan.id}`,
         })),
+      };
+      const structuredData = {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": websiteId,
+            url: `${origin}/`,
+            name: "Theki Studios",
+            publisher: { "@id": businessId },
+            inLanguage: "en-NP",
+          },
+          studio,
+          {
+            "@type": "WebPage",
+            "@id": `${origin}/#webpage`,
+            url: `${origin}/`,
+            name: "Theki Studios | Wedding Photography & Film in Kathmandu",
+            isPartOf: { "@id": websiteId },
+            about: { "@id": businessId },
+            primaryImageOfPage: previewImage,
+            inLanguage: "en-NP",
+          },
+        ],
       };
       return {
         html: html.replaceAll('"/studio/social-preview.jpg"', `"${previewImage}"`),
         tags: [
-          { tag: "script", attrs: { type: "application/ld+json" }, children: JSON.stringify(studio).replaceAll("<", "\\u003c") },
+          { tag: "script", attrs: { type: "application/ld+json" }, children: JSON.stringify(structuredData).replaceAll("<", "\\u003c") },
           ...(origin ? [
             { tag: "link", attrs: { rel: "canonical", href: `${origin}/` } },
             { tag: "meta", attrs: { property: "og:url", content: `${origin}/` } },
@@ -110,8 +151,7 @@ ${imageUrls}
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), "VITE_");
-  const deploymentDomain = process.env.VERCEL_PROJECT_PRODUCTION_URL;
-  const siteUrl = env.VITE_SITE_URL || (deploymentDomain ? `https://${deploymentDomain}` : "");
+  const siteUrl = env.VITE_SITE_URL || "https://theki.studio";
   const origin = siteUrl ? new URL(siteUrl).origin : "";
 
   return {
