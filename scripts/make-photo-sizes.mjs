@@ -2,7 +2,7 @@
 //
 // Setup (once):   npm install -D sharp
 // Use:            1. put your original JPG / PNG files in a folder called  photos-original
-//                    (name them like you want the files called, e.g. wedding-5.jpg, car-4.jpg)
+//                    (name them like you want the files called, e.g. wedding-5.jpg, event-4.jpg)
 //                 2. run:  node scripts/make-photo-sizes.mjs
 //                 3. copy the printed lines into  src/content/morePhotos.ts
 //
@@ -75,6 +75,6 @@ for (const file of files) {
 
 if (lines.length) {
   console.log('\nPaste these lines into src/content/morePhotos.ts (inside extraPhotos).');
-  console.log("Change 'weddings' to 'cars' or 'photoshoots' where needed and write the description:\n");
+  console.log("Change 'weddings' to 'photoshoots' or 'events' where needed and write the description:\n");
   console.log(lines.join('\n'));
 }
