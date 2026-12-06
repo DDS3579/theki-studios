@@ -32,11 +32,11 @@ export function About() {
               </svg>
               We are Theki
             </p>
-            <p className="theki-badge theki-badge-icon"><span aria-hidden="true">★</span> Weddings, cars &amp; portraits</p>
+            <p className="theki-badge theki-badge-icon"><span aria-hidden="true">★</span> Weddings, portraits &amp; celebrations</p>
           </div>
           <div className="theki-thumbnails" aria-hidden="true">
             <StudioPhoto image={images.gold} decorative />
-            <StudioPhoto image={images.cars} decorative />
+            <StudioPhoto image={stories[1].image} decorative />
             <span>+{stories.length - 3}</span>
           </div>
         </div>

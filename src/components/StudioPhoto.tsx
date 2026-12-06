@@ -17,6 +17,7 @@ export default function StudioPhoto({
         alt={decorative ? '' : image.alt}
         width={image.width}
         height={image.height}
+        style={image.objectPosition ? { objectPosition: image.objectPosition } : undefined}
         loading={eager ? 'eager' : 'lazy'}
         decoding="async"
         fetchPriority={eager ? 'high' : undefined}
