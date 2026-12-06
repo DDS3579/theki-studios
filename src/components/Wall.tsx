@@ -13,6 +13,7 @@ import Viewer from './Viewer';
 gsap.registerPlugin(ScrollTrigger);
 
 const PHOTOS: readonly Photo[] = allPhotosInDisplayOrder.filter((p) => p.featured);
+const SERAPHIMS_ALBUM: readonly Photo[] = allPhotosInDisplayOrder.filter((p) => p.id.startsWith('event-seraphims-'));
 const PHONE_PREVIEW_COUNT = 4;
 const phonePreviews: Photo[] = [];
 for (const chapter of chapters) {
@@ -20,6 +21,8 @@ for (const chapter of chapters) {
   if (photo) phonePreviews.push(photo);
   if (phonePreviews.length === PHONE_PREVIEW_COUNT) break;
 }
+const archivedWeddingPreview = PHOTOS.find((photo) => photo.id === 'wedding-couple-laughing');
+if (archivedWeddingPreview && phonePreviews.length < PHONE_PREVIEW_COUNT) phonePreviews.push(archivedWeddingPreview);
 
 // ─── TUNING KNOBS (change only these numbers to adjust the feel) ─────────────
 // Drift grows by itself as you add photos, so a longer wall still feels alive. (12 with 10 photos, 24 at 40+)
@@ -276,6 +279,7 @@ export default function Wall() {
     () => (filter === 'all' ? PHOTOS : PHOTOS.filter((photo) => photoMatchesChapter(photo, filter))),
     [filter]
   );
+  const viewerPhotos = openId?.startsWith('event-seraphims-') ? SERAPHIMS_ALBUM : visiblePhotos;
   const previews = useMemo(
     () => filter === 'all' ? phonePreviews : visiblePhotos.slice(0, PHONE_PREVIEW_COUNT),
     [filter, visiblePhotos]
@@ -354,9 +358,9 @@ export default function Wall() {
               className="font-display font-bold uppercase tracking-[-0.02em] text-ink"
               style={{ fontSize: 'clamp(2.75rem, 7vw, 7rem)', lineHeight: 0.9 }}
             >
-              Weddings, cars
+              Weddings &amp; portraits
               <br />
-              &amp; portraits
+              &amp; events
             </h2>
             <p className="max-w-sm font-sans text-[15px] leading-relaxed text-ink/80">
               A selection from our recent shoots. Choose a photograph to see it full screen.
@@ -430,7 +434,7 @@ export default function Wall() {
         </div>
       </div>
 
-      <Viewer photos={visiblePhotos} openId={openId} onChange={setOpenId} />
+      <Viewer photos={viewerPhotos} openId={openId} onChange={setOpenId} />
     </section>
   );
 }
