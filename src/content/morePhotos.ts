@@ -7,7 +7,7 @@
 //
 // add(fileName, chapter, altText, width, height, options)
 //   fileName  name of the files in public/images without the size, e.g. 'wedding-5'
-//   chapter   'weddings' | 'cars' | 'photoshoots' | 'events'
+//   chapter   'weddings' | 'photoshoots' | 'events'
 //   altText   one plain sentence describing the photo (used by screen readers and as caption)
 //   width, height  real pixel size of the LARGEST file you made
 //   options   optional: { caption, capture, featured, widths }

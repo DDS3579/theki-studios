@@ -2,7 +2,7 @@ export const WHATSAPP_NUMBER = '9779769407270';
 export const WHATSAPP_BASE = 'https://wa.me/';
 export const EMAIL = 'contact@theki.studio';
 export const ADVANCE_PERCENT = 40;
-export const eventTypes = ['Wedding', 'Engagement', 'Pre-wedding', 'Car shoot', 'Portrait', 'Event', 'Other'] as const;
+export const eventTypes = ['Wedding', 'Engagement', 'Pre-wedding', 'Portrait', 'Event', 'Other'] as const;
 
 export type EventType = (typeof eventTypes)[number];
 export type PackageName = 'Gold' | 'Platinum' | 'Diamond';

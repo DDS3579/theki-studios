@@ -5,7 +5,7 @@
 import { extraPhotos } from './morePhotos';
 import { portfolio } from './portfolio';
 
-export type Chapter = 'weddings' | 'cars' | 'photoshoots' | 'events';
+export type Chapter = 'weddings' | 'photoshoots' | 'events';
 
 // B1.3: image purposes — each requested only where needed
 export type ImagePurpose = 'hero' | 'texture' | 'thumbnail' | 'large';
@@ -67,16 +67,12 @@ export const copy: Copy = {
   hero: {
     headline: 'Theki',
     tagline: 'Frames worth keeping.',
-    support: 'Weddings, cars and portraits, shot with patience and finished with care.',
+    support: 'Weddings, portraits and celebrations, shot with patience and finished with care.',
   },
   chapters: {
     weddings: {
       title: 'Weddings',
       subtitle: 'The day held in frames that still feel warm years later.',
-    },
-    cars: {
-      title: 'Cars',
-      subtitle: 'Metal, light and the patience to let a machine speak.',
     },
     photoshoots: {
       title: 'Portraits',
@@ -145,7 +141,6 @@ type ChapterMap<T> = Record<Chapter, T>;
 function buildChapterMap<T>(fn: (ch: Chapter) => T): ChapterMap<T> {
   return {
     weddings: fn('weddings'),
-    cars: fn('cars'),
     photoshoots: fn('photoshoots'),
     events: fn('events'),
   };
@@ -179,7 +174,7 @@ export function getHeroPhoto(chapter: Chapter): Photo | undefined {
 }
 
 // Chapters in order — declared here so helpers below can reference it
-export const chapters: Chapter[] = ['weddings', 'cars', 'photoshoots', 'events'];
+export const chapters: Chapter[] = ['weddings', 'photoshoots', 'events'];
 
 // ─── B1.5: global display order ──────────────────────────────────────────────
 // Chapters in declared order, then photo order within each chapter.
