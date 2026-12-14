@@ -4,6 +4,7 @@ import Hero from './components/Hero';
 import Wall from './components/Wall';
 import { About, Productions } from './components/StudioSections';
 import Packages from './components/Packages';
+import PackagesPage from './components/PackagesPage';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import { TopLevelErrorBoundary } from './components/ErrorBoundary';
@@ -18,8 +19,11 @@ export default function App() {
     };
   }, []);
 
+  const isPackagesPage = window.location.pathname.replace(/\/+$/, '') === '/packages';
+
   return (
     <TopLevelErrorBoundary>
+      {isPackagesPage ? <PackagesPage /> : (
       <div id="top" className="min-h-screen bg-paper text-ink">
         {/* Skip link */}
         <a href="#main-content" className="skip-link">
@@ -43,6 +47,7 @@ export default function App() {
 
         <Footer />
       </div>
+      )}
     </TopLevelErrorBoundary>
   );
 }

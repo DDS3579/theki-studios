@@ -3,7 +3,7 @@ import { contact } from '../content/site';
 import { scrollToTop } from '../lib/scrollTo';
 import { directChat } from '../lib/whatsapp';
 
-export default function Footer({ page = 'home' }: { page?: 'home' | 'founder' }) {
+export default function Footer({ page = 'home' }: { page?: 'home' | 'founder' | 'packages' }) {
   const onFounder = page === 'founder';
   return (
     <footer className="theki-studio theki-footer">

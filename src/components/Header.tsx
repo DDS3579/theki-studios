@@ -15,8 +15,10 @@ const pages = [
   { id: 'founder', name: 'Founder' },
 ];
 
-export default function Header({ page = 'home' }: { page?: 'home' | 'founder' }) {
+export default function Header({ page = 'home' }: { page?: 'home' | 'founder' | 'packages' }) {
   const onFounder = page === 'founder';
+  const onPackages = page === 'packages';
+  const onSubpage = onFounder || onPackages;
   const [menuOpen, setMenuOpen] = useState(false);
   const [surface, setSurface] = useState<'hero' | 'gallery' | 'studio'>('hero');
   const [activeSection, setActiveSection] = useState<string>();
@@ -83,7 +85,7 @@ export default function Header({ page = 'home' }: { page?: 'home' | 'founder' })
 
   function sectionLink(event: MouseEvent<HTMLAnchorElement>, id: string) {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    if (onFounder || id === 'founder') {
+    if (onSubpage || id === 'founder' || id === 'packages') {
       setMenuOpen(false);
       return;
     }
@@ -106,21 +108,25 @@ export default function Header({ page = 'home' }: { page?: 'home' | 'founder' })
     }
   }
 
-  const sectionHref = (id: string) => id === 'founder' ? FOUNDER_PATH : `${onFounder ? '/' : ''}#${id}`;
+  const sectionHref = (id: string) => {
+    if (id === 'founder') return FOUNDER_PATH;
+    if (id === 'packages') return '/packages';
+    return `${onSubpage ? '/' : ''}#${id}`;
+  };
   const sectionLinks = pages.map(({ id, name }) => (
     <a
       key={id}
       href={sectionHref(id)}
-      aria-current={onFounder && id === 'founder' ? 'page' : id === activeSection ? 'location' : undefined}
+      aria-current={onFounder && id === 'founder' || onPackages && id === 'packages' ? 'page' : id === activeSection ? 'location' : undefined}
       onClick={(event) => sectionLink(event, id)}
     >{name}</a>
   ));
 
   return (
     <>
-      <header className={`theki-header theki-header-on-${onFounder ? 'studio' : surface}`}>
+      <header className={`theki-header theki-header-on-${onSubpage ? 'studio' : surface}`}>
         <div className="theki-wrap theki-header-inner">
-          <a className="theki-wordmark" href={onFounder ? '/' : '#top'} onClick={onFounder ? undefined : (event) => {
+          <a className="theki-wordmark" href={onSubpage ? '/' : '#top'} onClick={onSubpage ? undefined : (event) => {
             event.preventDefault();
             scrollToTop(true);
           }}>{copy.studioName}</a>
