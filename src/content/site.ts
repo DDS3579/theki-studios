@@ -37,10 +37,10 @@ function portfolioImage(photo: Photo): StudioImage {
 }
 
 export const images = {
-  hero: studioImage('hero', portfolio.weddingHenna.alt, 1040, 680),
+  hero: studioImage('hero', 'A close wedding detail photographed by Theki Studios', 1040, 680),
   heroSmall: '/studio/hero-small.webp',
   heroPortrait: portfolioImage(portfolio.weddingFirstTouch),
-  gold: { ...portfolioImage(portfolio.weddingLaughing), objectPosition: 'center 42%' },
+  gold: { ...portfolioImage(portfolio.weddingRingDetail), objectPosition: 'center 48%' },
   platinum: { ...portfolioImage(portfolio.weddingCouplePortrait), objectPosition: 'center 20%' },
   diamond: portfolioImage(portfolio.weddingBridalEditorial),
   productions: studioImage('productions', 'A camera operator films on an amber-lit set', 1440, 810),
@@ -54,11 +54,11 @@ export const images = {
 
 export const stories = [
   { image: portfolioImage(portfolio.weddingFirstTouch), label: 'Weddings', title: 'The first touch', description: 'A quiet exchange beneath the red veil', chapter: 'weddings' },
-  { image: portfolioImage(portfolio.weddingGardenCeremony), label: 'Weddings', title: 'A day shared', description: 'Family gathered around the newlyweds', chapter: 'weddings' },
+  { image: portfolioImage(portfolio.weddingVeilWindow), label: 'Portraits', title: 'Veiled in light', description: 'A bride pauses beside the window', chapter: 'photoshoots' },
   { image: portfolioImage(portfolio.weddingCouplePortrait), label: 'Weddings', title: 'A look between them', description: 'A pause together after the ceremony', chapter: 'weddings' },
-  { image: portfolioImage(portfolio.weddingVeilAndHeirlooms), label: 'Portraits', title: 'Veil and heirlooms', description: 'A soft portrait through a red veil', chapter: 'photoshoots' },
+  { image: portfolioImage(portfolio.weddingRingDetail), label: 'Weddings', title: 'A ring held close', description: 'Henna, embroidered cloth and a small promise', chapter: 'weddings' },
+  { image: portfolioImage(portfolio.weddingMonochromeKiss), label: 'Weddings', title: 'A quiet promise', description: 'A tender moment in monochrome', chapter: 'weddings' },
   { image: portfolioImage(portfolio.weddingBridalEditorial), label: 'Portraits', title: 'A portrait in red', description: 'An unhurried bridal portrait', chapter: 'photoshoots' },
-  { image: portfolioImage(portfolio.weddingStaircaseMoment), label: 'Portraits', title: 'A quiet step', description: 'A bride making her way down the stairs', chapter: 'photoshoots' },
 ] as const;
 
 export const weddingPackages = packageData.map((plan) => ({ ...plan, image: images[plan.id] }));

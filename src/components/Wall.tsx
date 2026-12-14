@@ -15,14 +15,16 @@ gsap.registerPlugin(ScrollTrigger);
 const PHOTOS: readonly Photo[] = allPhotosInDisplayOrder.filter((p) => p.featured);
 const SERAPHIMS_ALBUM: readonly Photo[] = allPhotosInDisplayOrder.filter((p) => p.id.startsWith('event-seraphims-'));
 const PHONE_PREVIEW_COUNT = 4;
-const phonePreviews: Photo[] = [];
-for (const chapter of chapters) {
-  const photo = PHOTOS.find((item) => photoMatchesChapter(item, chapter) && !phonePreviews.includes(item));
-  if (photo) phonePreviews.push(photo);
-  if (phonePreviews.length === PHONE_PREVIEW_COUNT) break;
-}
-const archivedWeddingPreview = PHOTOS.find((photo) => photo.id === 'wedding-couple-laughing');
-if (archivedWeddingPreview && phonePreviews.length < PHONE_PREVIEW_COUNT) phonePreviews.push(archivedWeddingPreview);
+const phonePreviewIds = [
+  'wedding-ring-detail',
+  'wedding-veil-window',
+  'wedding-monochrome-kiss',
+  'event-seraphims-stage',
+];
+const phonePreviews = phonePreviewIds
+  .map((id) => PHOTOS.find((photo) => photo.id === id))
+  .filter((photo): photo is Photo => photo !== undefined)
+  .slice(0, PHONE_PREVIEW_COUNT);
 
 // ─── TUNING KNOBS (change only these numbers to adjust the feel) ─────────────
 // Drift grows by itself as you add photos, so a longer wall still feels alive. (12 with 10 photos, 24 at 40+)

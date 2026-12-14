@@ -5,6 +5,7 @@ import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import { ADVANCE_PERCENT, EMAIL, WHATSAPP_NUMBER, packageData } from "./src/content/booking.ts";
 import { FOUNDER_PATH, founder } from "./src/content/founder.ts";
+import { portfolio } from "./src/content/portfolio.ts";
 
 function founderMetadata(origin) {
   const url = `${origin}${FOUNDER_PATH}`;
@@ -121,11 +122,13 @@ function siteMetadata(origin) {
     },
     writeBundle({ dir }) {
       if (!origin) return;
+      const portfolioPhotoNames = new Set(Object.values(portfolio).map((photo) => photo.baseName));
       const largestByPhoto = new Map();
       for (const name of readdirSync("public/images")) {
         const match = /^([a-z0-9-]+)-(\d+)\.webp$/.exec(name);
         if (!match) continue;
         const [, baseName, rawWidth] = match;
+        if (!portfolioPhotoNames.has(baseName)) continue;
         const width = Number(rawWidth);
         if (width > (largestByPhoto.get(baseName)?.width ?? 0)) {
           largestByPhoto.set(baseName, { name, width });
