@@ -61,7 +61,8 @@ export const stories = [
   { image: portfolioImage(portfolio.weddingBridalEditorial), label: 'Portraits', title: 'A portrait in red', description: 'An unhurried bridal portrait', chapter: 'photoshoots' },
 ] as const;
 
-export const weddingPackages = packageData.map((plan) => ({ ...plan, image: images[plan.id] }));
+const weddingTierImages = { essential: images.gold, signature: images.platinum, royal: images.diamond };
+export const weddingPackages = packageData.map((plan) => ({ ...plan, image: weddingTierImages[plan.id] }));
 export type WeddingPackage = (typeof weddingPackages)[number];
 
 export const testimonials: { quote: string; name: string; detail?: string }[] = [];

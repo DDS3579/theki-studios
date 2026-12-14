@@ -61,10 +61,14 @@ function linksFor(message: string, shortened = false): ChatDraft {
 
 export const directChat = linksFor(`${greeting}\nI’d like to ask about booking a shoot.`);
 
-const packageCopy = {
-  gold: ["I'd like to book the", '', 'Could you please share availability and the next steps? Thank you!'],
-  platinum: ["I'm interested in the", ', your most popular option', 'Please let me know if my date is available and how to confirm it. Thank you!'],
-  diamond: ["I'd love to go with the", '', 'Could we discuss creative direction and confirm the date? Thank you!'],
+export const celebrationChat = linksFor(
+  "Hello Theki Studios! I'm interested in photography/videography services for an event other than a wedding. I'd love to know more about your available packages and pricing. Could you please share the details?",
+);
+
+const packageCopy: Record<PackageDetails['id'], [string, string, string]> = {
+  essential: ["I'd like to book the", '', 'Could you please share availability and the next steps? Thank you!'],
+  signature: ["I'm interested in the", '', 'Please let me know if my date is available and how to confirm it. Thank you!'],
+  royal: ["I'd love to go with the", '', 'Could we discuss creative direction and confirm the date? Thank you!'],
 };
 
 export function packageChat(plan: PackageDetails, date: string): ChatDraft {
