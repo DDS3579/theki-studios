@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import { images, PRODUCTIONS_URL, stories, testimonials } from '../content/site';
 import { goToStudioSection } from '../lib/studioNavigation';
 import { scrollToSlide, slideOffset } from '../lib/studioCarousel';
+import { celebrationChat, directChat } from '../lib/whatsapp';
 import { useStudioReveal } from '../lib/useStudioReveal';
 import StudioPhoto from './StudioPhoto';
 
@@ -58,10 +59,11 @@ export function About() {
             <p className="theki-badge">01 Our Craft</p>
             <h3>Not your usual wedding studio</h3>
             <p>We plan calm, cinematic shoots with a small crew, so you stay relaxed and the moments stay real.</p>
-            <a href="#contact" className="theki-button" onClick={(event) => {
-              event.preventDefault();
-              goToStudioSection('contact');
-            }}>Book a Date</a>
+            <p className="theki-celebration-note">Beyond weddings, we capture Bratabandha, Pasni, and every little and big moment worth celebrating.</p>
+            <a className="theki-celebration-link" href={celebrationChat.primary} target="_blank" rel="noopener noreferrer">
+              Enquire about your celebration <span aria-hidden="true">→</span>
+            </a>
+            <a href={directChat.primary} className="theki-button" target="_blank" rel="noopener noreferrer">Book a Date</a>
           </div>
           <div className="theki-stories" data-studio-reveal>
             <div

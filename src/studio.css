@@ -235,6 +235,10 @@
   line-height: 1.08;
 }
 .theki-craft-copy > p:not(.theki-badge), .theki-section-head > p { max-width: 32ch; color: var(--studio-muted); font-size: 14px; line-height: 1.45; }
+.theki-craft-copy .theki-celebration-note { margin-top: 17px; font-size: 13px; line-height: 1.5; }
+.theki-celebration-link { display: inline-flex; min-height: 40px; align-items: center; gap: 7px; margin-top: 7px; color: var(--studio-ink); font-size: 13px; font-weight: 500; transition: color 180ms ease, gap 180ms ease; }
+.theki-celebration-link:hover { gap: 11px; color: var(--studio-accent); }
+.theki-celebration-link:focus-visible { border-radius: 3px; outline: 2px solid var(--studio-accent); outline-offset: 4px; }
 .theki-craft-copy .theki-button { margin-top: 22px; }
 .theki-stories { min-width: 0; }
 .theki-story-rail {
