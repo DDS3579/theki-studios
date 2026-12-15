@@ -19,7 +19,7 @@ export default function App() {
     };
   }, []);
 
-  const isPackagesPage = window.location.pathname.replace(/\/+$/, '') === '/packages';
+  const isPackagesPage = ['/packages', '/packages.html'].includes(window.location.pathname.replace(/\/+$/, ''));
 
   return (
     <TopLevelErrorBoundary>

@@ -48,6 +48,7 @@ function siteMetadata(origin) {
     name: "theki-site-metadata",
     transformIndexHtml(html, context) {
       if (basename(context.filename) === "founder.html") return founderMetadata(origin);
+      if (basename(context.filename) === "packages.html") return html;
       const previewImage = `${origin}/studio/social-preview.jpg`;
       const businessId = `${origin}/#business`;
       const websiteId = `${origin}/#website`;
@@ -145,6 +146,7 @@ function siteMetadata(origin) {
 ${imageUrls}
   </url>
   <url><loc>${origin}${FOUNDER_PATH}</loc></url>
+  <url><loc>${origin}/packages</loc></url>
 </urlset>
 `);
       writeFileSync(join(dir, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${origin}/sitemap.xml\n`);
@@ -167,6 +169,7 @@ export default defineConfig(({ mode }) => {
         input: {
           home: resolve("index.html"),
           founder: resolve("founder.html"),
+          packages: resolve("packages.html"),
         },
       },
     },
