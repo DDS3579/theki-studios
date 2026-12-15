@@ -1,6 +1,7 @@
 {
   "rewrites": [
-    { "source": "/founder", "destination": "/founder.html" }
+    { "source": "/founder", "destination": "/founder.html" },
+    { "source": "/packages", "destination": "/index.html" }
   ],
   "headers": [
     {
